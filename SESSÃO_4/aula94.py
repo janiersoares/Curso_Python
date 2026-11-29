@@ -14,16 +14,19 @@ print(next(iterator))
 # Todo generator é um iterator
 # Mas um iterator não é um generator
 
-lista = [n for n in range(100000)]
-generator = (n for n in range(100000))
+lista = [n for n in range(100)]
+generator = (n for n in range(100))
 
 print(sys.getsizeof(lista))
 print(sys.getsizeof(generator))
 
+for n in generator:
+    print(n)
+
 '''
 A lista salva todos os valores na memória.
 O generator não salva, ele só entrega um valor por vez.
-Basicamente ele é uma função que sabe salvar.
+Basicamente ele é uma função que sabe pausar.
 Ele sempre espera voce "pedir" o próximo valor pra ele.
 
 Uma das diferenças entre lista e generator é:

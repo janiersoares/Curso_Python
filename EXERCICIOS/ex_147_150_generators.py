@@ -1,7 +1,7 @@
 # PRATICA SEM COLA
 # PERCORRER DE 0 A 100 SEM USAR LISTA, USANDO UM GENERATOR
 
-def contadorr(n=0, maximum=100):
+def contadorr(n=0, maximum=10):
     while True:
         if n > maximum:
             return 'ACABOU'
@@ -57,3 +57,37 @@ def sequencia_completa():
 
 for valor in sequencia_completa():
     print(valor)
+
+
+###############
+
+# Exercício 1 — iter() e next() com números
+'''Crie numeros = [10, 20, 30, 40].
+Transforme em iterator com iter().
+Chame next() duas vezes e imprima os dois valores.'''
+
+numeros = [10, 20, 30, 40]
+
+num_iter = iter(numeros)
+
+print(next(num_iter))
+print(next(num_iter))
+
+#############
+
+# Exercício 2 — Generator simples com yield
+''' Crie uma generator function
+contagem_regressiva(inicio) que comece em inicio e
+vá até 0 usando yield (ex.: 3, 2, 1, 0).
+
+Percorra o resultado com um for e imprima cada número.'''
+
+def contagem_regressiva(inicio):
+    for numero in range(inicio, -1, -1):  # noqa: UP028
+        yield numero
+
+def contador():
+    yield from contagem_regressiva(5)
+
+for numero in contador():
+    print(numero)
