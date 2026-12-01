@@ -15,7 +15,7 @@
     "code-runner.clearPreviousOutput": true,
     "code-runner.ignoreSelection": true,
     "code-runner.executorMap": {
-        "python": "cls ; python -u",
+        "python": "cls ; python -u"
     },
 
     "editor.quickSuggestions": {
@@ -31,5 +31,9 @@
     "editor.acceptSuggestionOnEnter": "on",
     "editor.wordBasedSuggestions": "off",
     "explorer.confirmDragAndDrop": false,
-    "python.analysis.autoImportCompletions": true
+    "python.analysis.autoImportCompletions": true,
+    "github.copilot.enable": {
+        "*": false
+    },
+    "github.copilot.editor.enableAutoCompletions": false
 }
