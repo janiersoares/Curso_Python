@@ -1,5 +1,5 @@
 # TREINO DE LÓGICA BÁSICA
-
+'''
 import random
 import time
 
@@ -52,4 +52,60 @@ while True:
         print(f'Jogador: {vitorias_jogador}')
         print(f'Computador: {vitorias_computador}')
         print('Até a próxima.')
+        break
+
+
+'''
+
+
+# REFAZENDO SOZINHO SEM OLHAR!!!
+
+import random
+import time
+
+print('=' * 30)
+print('PEDRA, PAPEL E TESOURA')
+print('=' * 30)
+
+opcoes = ['pedra', 'papel', 'tesoura']
+
+jogador_venceu = 0
+computador_venceu = 0
+
+while True:
+    escolha_jogador = input('Escolha uma opção: ').strip().lower()
+
+    if escolha_jogador not in opcoes:
+        print('ESCOLHA INVÁLIDA. ESCOLHA DE NOVO!')
+        continue
+
+    escolha_computador = random.choice(opcoes)
+
+    time.sleep(1)
+    print(f'Computador escolheu: {escolha_computador}')
+    if ((escolha_jogador == 'pedra' and escolha_computador == 'tesoura') or
+        (escolha_jogador == 'papel' and escolha_computador == 'pedra') or
+        (escolha_jogador == 'tesoura' and escolha_computador == 'papel')):
+        print('VOCÊ GANHOU!!!')
+        jogador_venceu += 1
+
+    elif escolha_jogador == escolha_computador:
+        print('EMPATE. NINGUÉM GANHOU')
+
+    else:
+        print('VOCÊ PERDEU!!!')
+        computador_venceu += 1
+
+    continuar = input('Deseja continuar jogando? ').strip().lower()
+    if not continuar.startswith('s'):
+        print('Placar do jogo...')
+        time.sleep(1.5)
+        print(f'Jogador: {jogador_venceu}')
+        print(f'Computador: {computador_venceu}')
+        if jogador_venceu > computador_venceu:
+            print('VOCÊ VENCEU O JOGO!!!')
+        elif jogador_venceu == computador_venceu:
+            print('O JOGO TERMINOU EMPATADO!!!')
+        else:
+            print('VOCÊ PERDEU O JOGO!!!')
         break
