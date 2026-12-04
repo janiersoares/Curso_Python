@@ -1,6 +1,6 @@
 from package_00.oi import variavell
 
-variavel = 'Janier'
+variavel = 'print do package.aula.py'
 
 
 

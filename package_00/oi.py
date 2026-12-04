@@ -1,4 +1,4 @@
-variavell = 0
+variavell = 'print do package.oi.py'
 
 
 print('arquivo: oi.py')

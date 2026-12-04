@@ -1,15 +1,18 @@
 # AULAS 159 e 160: Packages e Ponto de Vista do __main__
 
 
-from package_00.aula import soma, variavel
+import package_00
+import package_00.aula
 
 print('arquivo: main.py')
 
-print(variavel)
-
-print(soma(1, 5))
+print(package_00.vezes_2(5))
 
 print(__name__)
+
+print(package_00.variavell)
+
+print(package_00.variavel)
 
 
 '''
