@@ -73,6 +73,7 @@ def desfazer(tarefas, tarefas_refazer):
     print(f'{tarefa=} removida da lista.')
     tarefas_refazer.append(tarefa)
     print()
+    listar(tarefas)
 
 def refazer(tarefas, tarefas_refazer):
     print()
@@ -83,6 +84,8 @@ def refazer(tarefas, tarefas_refazer):
     print(f'{tarefa=} adicionada na lista.')
     tarefas.append(tarefa)
     print()
+    listar(tarefas)
+    
 
 def adicionar(tarefa, tarefas):
     print()
@@ -93,6 +96,8 @@ def adicionar(tarefa, tarefas):
     print(f'{tarefa=} adicionada na lista.')
     tarefas.append(tarefa)
     print()
+    listar(tarefas)
+    
 
 
 tarefas = []
@@ -102,6 +107,20 @@ while True:
     print('Comandos: listar, desfazer, refazer')
     tarefa = input('Digit um comando: ')
 
+    # GUARD CLAUSE (EVITANDO O USO DE IF)
+    comandos = {
+        'listar': lambda: listar(tarefas),
+        'desfazer': lambda: desfazer(tarefas, tarefas_refazer),
+        'refazer': lambda: refazer(tarefas, tarefas_refazer),
+        'clear': lambda: os.system('cls'),
+        'adicionar': lambda: adicionar(tarefa, tarefas),  # noqa: B023
+    }
+    comando = comandos.get(tarefa) if comandos.get(tarefa) is not None else \
+        comandos['adicionar']
+    comando()
+
+
+'''
     if tarefa == 'listar':
         listar(tarefas)
         continue
@@ -124,3 +143,4 @@ while True:
         adicionar(tarefa, tarefas)
         listar(tarefas)
         continue
+'''
