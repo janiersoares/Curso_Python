@@ -9,49 +9,9 @@ desfazer = [] -> Refazer ['caminhar', 'fazer café']
 refazer = todo ['fazer café']
 refazer = todo ['fazer café', 'caminhar']
 '''
-# MINHA SOLUÇÃO
-'''
-comandos = ['listar', 'desfazer', 'refazer']
-tarefas = []
-lixeira = []
-
-while True:
-    comando = print('Comandos: listar, desfazer, refazer')
-    digitar = input('Digite uma tarefa ou comando: ')
-
-    if digitar not in comandos:
-        tarefas.append(digitar)
-        print('Lista de tarefas')
-        for item in tarefas:
-            print(f'- {item}')
-
-    elif digitar == comandos[0]:
-        print('Lista de tarefas')
-        for item in tarefas:
-            print(f'- {item}')
-
-    elif digitar == comandos[1]:
-        if not tarefas:
-            print('Nada para desfazer!')
-        else:   
-            descartado = tarefas.pop()
-            lixeira.append(descartado)
-            print('Lista de tarefas')
-            for item in tarefas:
-                print(f'- {item}')
-
-    elif digitar == comandos[2]:
-        if not lixeira:
-            print('Nada para Refazer!')
-        else:    
-            tarefas.append(lixeira[-1])
-            lixeira.pop()
-            print('Lista de tarefas')
-            for item in tarefas:
-                print(f'- {item}')
-'''
-# SOLUÇÃO DO PROFESSOR
+import json
 import os
+from pathlib import Path
 
 
 def listar(tarefas):
@@ -97,10 +57,27 @@ def adicionar(tarefa, tarefas):
     tarefas.append(tarefa)
     print()
     listar(tarefas)
+
     
+def ler(tarefas, caminho_arquivo):
+    dados = []
+    try:
+        with open(caminho_arquivo, 'r', encoding='utf-8') as arquivo:
+            dados = json.load(arquivo)
+    except FileNotFoundError:
+        print('arquivo nao existe')
+        salvar(tarefas, caminho_arquivo)
+    return dados
 
 
-tarefas = []
+def salvar(tarefas, caminho_arquivo):
+    with open(caminho_arquivo, 'w', encoding='utf-8') as arquivo:
+        json.dump(tarefas, arquivo, indent=2, ensure_ascii=False)
+
+
+BASE_DIR = Path(__file__).parent
+CAMINHO_ARQUIVO = BASE_DIR / 'aula125.json'
+tarefas = ler([], CAMINHO_ARQUIVO)
 tarefas_refazer = []
 
 while True:
@@ -118,7 +95,7 @@ while True:
     comando = comandos.get(tarefa) if comandos.get(tarefa) is not None else \
         comandos['adicionar']
     comando()
-
+    salvar(tarefas, CAMINHO_ARQUIVO)
 
 '''
     if tarefa == 'listar':
